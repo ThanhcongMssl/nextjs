@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +29,29 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="font-sans grid grid-rows-[20px_1fr_20px] min-h-screen p-8 pb-20 gap-16 sm:p-20">
+          <main className="flex flex-col gap-[50px] row-start-2 sm:items-start">
+            <header className="flex flex-row justify-between items-center w-full">
+              <Link href="/">
+                <Image
+                  className="dark:invert"
+                  src="/next.svg"
+                  alt="Next.js logo"
+                  width={180}
+                  height={38}
+                  priority
+                />
+              </Link>
+              
+
+              <Link className="underline" href="/blog">Blog</Link>
+            </header>
+            
+            <div className="flex gap-4 items-center flex-col sm:flex-row">
+              {children}
+            </div>
+          </main>
+        </div>
       </body>
     </html>
   );
